@@ -1,6 +1,10 @@
 # Exclude database backups as requested
 db_banking/
 
+# Exclude Postman collections
+Banking.postman_collection.json
+
+
 # IDE files
 .idea/
 .vscode/
