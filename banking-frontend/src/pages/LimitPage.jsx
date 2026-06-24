@@ -138,7 +138,7 @@ const LimitPage = () => {
                 {limits && !loading && (
                     <Grid container spacing={3}>
                         {limitData.map((item, i) => (
-                            <Grid item xs={12} sm={6} md={4} key={i}>
+                            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i}>
                                 <Card
                                     sx={{
                                         borderRadius: 4,

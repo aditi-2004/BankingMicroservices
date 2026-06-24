@@ -236,7 +236,7 @@ const ActiveCardView = ({ cardStatus }) => {
                     justifyContent="center"
                     sx={{ maxWidth: "1600px", mx: "auto" }}
                 >
-                    <Grid item xs={12} sm={12} md={6} lg={6} xl={5}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 5 }}>
                         <Fade in timeout={600}>
                             <Box textAlign={{ xs: "center", md: "left" }}>
                                 <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2, justifyContent: { xs: "center", md: "flex-start" } }}>
@@ -268,7 +268,7 @@ const ActiveCardView = ({ cardStatus }) => {
                             </Box>
                         </Fade>
                     </Grid>
-                    <Grid item xs={12} md={6} sx={{ display: "flex", justifyContent: { xs: "center", md: "flex-end" } }}>
+                    <Grid size={{ xs: 12, md: 6 }} sx={{ display: "flex", justifyContent: { xs: "center", md: "flex-end" } }}>
                         <Fade in timeout={900}>
                             <Box sx={{ width: "100%", maxWidth: { xs: 300, sm: 340 } }}>
                                 <CardPreview holderName={holderName} variant="active" />
@@ -307,7 +307,7 @@ const ActiveCardView = ({ cardStatus }) => {
                         <SectionHeading sub="Exclusive privileges on your Union Bank Credit Card">Your Card Benefits</SectionHeading>
                         <Grid container spacing={{ xs: 2, sm: 3 }}>
                             {benefits.map((b, i) => (
-                                <Grid item xs={12} sm={6} md={4} key={i}>
+                                <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i}>
                                     <Card sx={{ p: { xs: 2.2, md: 3 }, borderRadius: 3, border: "1px solid #f3e8ef", height: "100%", transition: "all 0.25s", "&:hover": { boxShadow: "0 10px 30px rgba(151,20,77,0.12)", transform: { md: "translateY(-4px)" }, borderColor: BRAND } }}>
                                         <Box sx={{ mb: 1.5, p: 1.2, display: "inline-flex", borderRadius: 2, background: BRAND_LIGHT }}>{b.icon}</Box>
                                         <Typography fontWeight={700} sx={{ fontSize: { xs: 14, md: 15 } }}>{b.title}</Typography>
@@ -372,7 +372,7 @@ const ActiveCardView = ({ cardStatus }) => {
                                     alignItems="center"
                                     justifyContent="center"
                                 >
-                                    <Grid item xs={12} md={6} display="flex" justifyContent="center">
+                                    <Grid size={{ xs: 12, md: 6 }} display="flex" justifyContent="center">
                                         <Box
                                             sx={{
                                                 width: "100%",
@@ -383,7 +383,7 @@ const ActiveCardView = ({ cardStatus }) => {
                                         </Box>
                                     </Grid>
 
-                                    <Grid item xs={12} md={6}>
+                                    <Grid size={{ xs: 12, md: 6 }}>
                                         <Card
                                             sx={{
                                                 borderRadius: 4,
@@ -492,7 +492,7 @@ const PendingCardView = () => {
             <Box sx={{ px: { xs: 2, sm: 4, md: 6, lg: 10, xl: 14 }, py: { xs: 4, md: 5 } }}>
                 <Grid container spacing={{ xs: 3, md: 4 }} justifyContent="center">
                     {/* Progress tracker */}
-                    <Grid item xs={12} sm={12} md={6} lg={6} xl={5}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 5 }}>
                         <Card sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 3 }}>
                             <Typography fontWeight={700} fontSize={{ xs: 15, md: 17 }} mb={3}>Application Progress</Typography>
                             {steps.map((step, i) => (
@@ -513,7 +513,7 @@ const PendingCardView = () => {
                     </Grid>
 
                     {/* What happens next */}
-                    <Grid item xs={12} sm={12} md={6} lg={6} xl={5}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 5 }}>
                         <Card sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 3 }}>
                             <Typography fontWeight={700} fontSize={{ xs: 15, md: 17 }} mb={3}>What happens next?</Typography>
                             {items.map((item, i) => (
@@ -670,7 +670,7 @@ const ApplyNewCard = () => {
             <Box sx={{ background: `linear-gradient(135deg,${BRAND} 0%,${BRAND_DARK} 60%,#3d0820 100%)`, py: { xs: 4, sm: 5, md: 9 }, px: { xs: 2, sm: 4, md: 6, lg: 10, xl: 14 }, color: "#fff", position: "relative", overflow: "hidden" }}>
                 <Box sx={{ position: "absolute", top: { xs: -100, md: -80 }, right: { xs: -100, md: -80 }, width: { xs: 250, md: 400 }, height: { xs: 250, md: 400 }, borderRadius: "50%", background: "rgba(255,255,255,0.04)" }} />
                 <Grid container spacing={{ xs: 4, md: 5 }} justifyContent="center">
-                    <Grid item xs={12} md={7}>
+                    <Grid size={{ xs: 12, md: 7 }}>
                         <Fade in timeout={700}>
                             <Box textAlign={{ xs: "center", md: "left" }}>
                                 <Typography sx={{ fontWeight: 800, fontFamily: "'Georgia', serif", fontSize: { xs: "1.7rem", sm: "2rem", md: "3.2rem" }, lineHeight: 3.2 }}>
@@ -690,7 +690,7 @@ const ApplyNewCard = () => {
                             </Box>
                         </Fade>
                     </Grid>
-                    <Grid item xs={12} md={5}>
+                    <Grid size={{ xs: 12, md: 5 }}>
                         <Fade in timeout={1000}>
                             <Card sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 4, width: "100%", maxWidth: 380, mx: "auto" }}>
                                 <Typography fontWeight={700} fontSize={16} mb={0.5}>Start your application</Typography>
@@ -993,7 +993,7 @@ const ApplyNewCard = () => {
                         { icon: <AccountBalanceIcon sx={{ color: BRAND, fontSize: { xs: 28, md: 36 } }} />, label: "Instant loan on credit card", disabled: false },
                         { icon: <SecurityIcon sx={{ color: "#9ca3af", fontSize: { xs: 28, md: 36 } }} />, label: "Credit Card against Fixed Deposit", disabled: true },
                     ].map((s, i) => (
-                        <Grid item xs={12} sm={6} md={4} key={i}>
+                        <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i}>
                             <Card
                                 sx={{
                                     p: { xs: 2.5, md: 3 },
@@ -1110,7 +1110,7 @@ const EmiCalculator = () => {
             </SectionHeading>
             <Box sx={{ maxWidth: 1100, mx: "auto" }}>
                 <Grid container spacing={{ xs: 2, md: 3 }} justifyContent="center">
-                    <Grid item xs={12} sm={12} md={6} lg={6} xl={5}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 5 }}>
                         <Card sx={{ p: { xs: 2.5, md: 3 }, borderRadius: "16px" }}>
                             <Typography fontWeight={600} mb={2} fontSize={{ xs: 14, md: 15 }}>Loan Amount</Typography>
                             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
@@ -1152,7 +1152,7 @@ const EmiCalculator = () => {
                         </Card>
                     </Grid>
 
-                    <Grid item xs={12} sm={12} md={6} lg={6} xl={5}>
+                    <Grid size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 5 }}>
                         <Card sx={{ p: { xs: 2.5, md: 3 }, borderRadius: "16px", height: "100%" }}>
                             <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
                                 <Box sx={{
@@ -1185,7 +1185,7 @@ const EmiCalculator = () => {
                                     { l: "GST on Interest", v: `₹${gstOnInterest}` },
                                     { l: "GST on PF", v: `₹${gstOnPF}` },
                                 ].map((item, i) => (
-                                    <Grid item xs={6} key={i}>
+                                    <Grid size={{ xs: 6 }} key={i}>
                                         <Typography fontSize={11} color="text.secondary">{item.l}</Typography>
                                         <Typography fontSize={{ xs: 12, md: 13 }} fontWeight={600}>{item.v}</Typography>
                                     </Grid>

@@ -55,11 +55,12 @@ const CustomerLayout = () => {
                 <Box sx={{
                     width: 36,
                     height: 36,
-                    background: "#2563EB",
+                    background: "linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%)",
                     borderRadius: 2,
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "center"
+                    justifyContent: "center",
+                    boxShadow: "0px 4px 10px rgba(79, 70, 229, 0.2)"
                 }}>
                     <AccountBalance sx={{ color: "#fff", fontSize: 20 }} />
                 </Box>
@@ -93,10 +94,11 @@ const CustomerLayout = () => {
                                 mb: 1,
                                 borderRadius: 2,
                                 cursor: "pointer",
-                                bgcolor: active ? "#2563EB" : "transparent",
-                                color: active ? "#fff" : "#374151",
+                                bgcolor: active ? "primary.main" : "transparent",
+                                color: active ? "#fff" : "text.primary",
+                                transition: "all 0.2s ease",
                                 "&:hover": {
-                                    bgcolor: active ? "#1D4ED8" : "#F1F5F9"
+                                    bgcolor: active ? "primary.dark" : "action.hover"
                                 }
                             }}
                         >
@@ -237,7 +239,7 @@ const CustomerLayout = () => {
                             borderRadius: 2,
                             border: "1px solid #E5E7EB"
                         }}>
-                            <Avatar sx={{ bgcolor: "#2563EB", width: 32, height: 32 }}>
+                            <Avatar sx={{ bgcolor: "primary.main", width: 32, height: 32 }}>
                                 {data?.customerName?.charAt(0) || "U"}
                             </Avatar>
 

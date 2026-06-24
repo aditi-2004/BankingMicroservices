@@ -25,11 +25,18 @@ import CustomerLayout from "./layouts/CustomerLayout";
 import AdminLayout from "./layouts/AdminLayout";
 import { Toaster } from "react-hot-toast";
 import CustomerDetail from "./pages/CustomerDetail";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { theme } from "./theme";
+
 function App() {
     return (
-        <BrowserRouter>
-            <Toaster position="top-right" reverseOrder={false} />
-            <Routes>
+        <ThemeProvider theme={theme}>
+            <CssBaseline />
+            <BrowserRouter>
+                <Toaster position="top-right" reverseOrder={false} />
+                <Routes>
+
 
                 {/* 🔹 PUBLIC ROUTES */}
                 <Route path="/" element={<LandingPage />} />
@@ -71,7 +78,8 @@ function App() {
                 </Route>
 
             </Routes>
-        </BrowserRouter>
+            </BrowserRouter>
+        </ThemeProvider>
     );
 }
 

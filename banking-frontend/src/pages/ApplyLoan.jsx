@@ -115,7 +115,7 @@ const ApplyLoan = () => {
                 spacing={{ xs: 4, md: 8 }}
                 alignItems="center"
             >
-                <Grid item xs={12} md={6} pr={{ md: 6 }}>
+                <Grid size={{ xs: 12, md: 6 }} pr={{ md: 6 }}>
                     <Typography
                         fontSize={{ xs: 28, sm: 32, md: 36, lg: 40 }}
                         fontWeight={800}
@@ -147,9 +147,7 @@ const ApplyLoan = () => {
 
                 {/* Apply Now Card */}
                 <Grid
-                    item
-                    xs={12}
-                    md={6}
+                    size={{ xs: 12, md: 6 }}
                     display="flex"
                     justifyContent={{ xs: "center", md: "flex-end" }}
                     pl={{ md: 6 }}   // 👈 IMPORTANT
@@ -238,7 +236,7 @@ const ApplyLoan = () => {
                     }}
                 >
                     <Grid container spacing={{ xs: 6, md: 16 }} alignItems="center">
-                        <Grid item xs={12} md={6} >
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <Typography mb={1} fontWeight={500}>
                                 Loan Amount: ₹{amount.toLocaleString()}
                             </Typography>
@@ -295,7 +293,7 @@ const ApplyLoan = () => {
                             </Box>
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <Box sx={{ display: "flex", justifyContent: "center" }}>
                                 <Box sx={{ width: { xs: 220, sm: 240, md: 280 }, mx: "auto" }}>
                                     <svg width="100%" height="100%" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
@@ -334,7 +332,7 @@ const ApplyLoan = () => {
                     }}
                 >
                     <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
-                        <Grid item xs={12} md={5}>
+                        <Grid size={{ xs: 12, md: 5 }}>
                             <Typography fontSize={{ xs: 24, md: 28, lg: 32 }} fontWeight={700}>
                                 Why Union Bank?
                             </Typography>
@@ -343,7 +341,7 @@ const ApplyLoan = () => {
                             </Typography>
                         </Grid>
 
-                        <Grid item xs={12} md={7}>
+                        <Grid size={{ xs: 12, md: 7 }}>
                             <Grid container spacing={3}>
                                 {[
                                     "1,00,000+ Customers",
@@ -351,7 +349,7 @@ const ApplyLoan = () => {
                                     "570+ Experts",
                                     "5,800+ Branches"
                                 ].map((item, i) => (
-                                    <Grid item xs={6} key={i}>
+                                    <Grid size={{ xs: 6 }} key={i}>
                                         <Box sx={{
                                             p: { xs: 2.5, md: 3.5 },
                                             bgcolor: "#fff",
@@ -446,24 +444,24 @@ const ApplyLoan = () => {
 
                             {/* DATA GRID */}
                             <Grid container spacing={2} mt={1}>
-                                <Grid item xs={6} md={3}>
+                                <Grid size={{ xs: 6, md: 3 }}>
                                     <Typography fontSize={12} color="gray">Amount</Typography>
                                     <Typography fontWeight={600}>₹{loan.loanAmount}</Typography>
                                 </Grid>
 
                                 {loan.status === "ACTIVE" && (
                                     <>
-                                        <Grid item xs={6} md={3}>
+                                        <Grid size={{ xs: 6, md: 3 }}>
                                             <Typography fontSize={12} color="gray">EMI</Typography>
                                             <Typography fontWeight={600}>₹{loan.emiAmount}</Typography>
                                         </Grid>
 
-                                        <Grid item xs={6} md={3}>
+                                        <Grid size={{ xs: 6, md: 3 }}>
                                             <Typography fontSize={12} color="gray">Interest</Typography>
                                             <Typography fontWeight={600}>{loan.interestRate}%</Typography>
                                         </Grid>
 
-                                        <Grid item xs={6} md={3}>
+                                        <Grid size={{ xs: 6, md: 3 }}>
                                             <Typography fontSize={12} color="gray">Outstanding</Typography>
                                             <Typography fontWeight={600}>₹{loan.outstandingAmount}</Typography>
                                         </Grid>

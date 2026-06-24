@@ -118,7 +118,7 @@ const InsurancePage = () => {
             {/* STATS */}
             <Grid container spacing={3} mb={4}>
 
-                <Grid item xs={12} sm={4}>
+                <Grid size={{ xs: 12, sm: 4 }}>
                     <Paper
                         sx={{
                             p: 3,
@@ -134,7 +134,7 @@ const InsurancePage = () => {
                     </Paper>
                 </Grid>
 
-                <Grid item xs={12} sm={4}>
+                <Grid size={{ xs: 12, sm: 4 }}>
                     <Paper
                         sx={{
                             p: 3,
@@ -152,7 +152,7 @@ const InsurancePage = () => {
             {/* INSURANCE CARDS */}
             <Grid container spacing={3}>
                 {insuranceTypes.map((item) => (
-                    <Grid item xs={12} sm={6} md={3} key={item.value}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.value}>
                         <motion.div whileHover={{ scale: 1.05, y: -8 }}>
                             <Card
                                 onClick={() => setSelectedType(item.value)}

@@ -39,11 +39,12 @@ const AdminLayout = () => {
                     <Box sx={{
                         width: 42,
                         height: 42,
-                        background: "linear-gradient(135deg, #2563EB, #1E40AF)",
+                        background: "linear-gradient(135deg, #0ea5e9, #0284c7)",
                         borderRadius: 2,
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center"
+                        justifyContent: "center",
+                        boxShadow: "0px 4px 10px rgba(14, 165, 233, 0.2)"
                     }}>
                         <AccountBalance sx={{ color: "#fff" }} />
                     </Box>
@@ -72,9 +73,9 @@ const AdminLayout = () => {
                                 borderRadius: 2,
                                 cursor: "pointer",
                                 transition: "all 0.2s ease",
-                                bgcolor: active ? "#EFF6FF" : "transparent",
-                                color: active ? "#2563EB" : "#374151",
-                                fontWeight: active ? 600 : 500,
+                                bgcolor: active ? "rgba(14, 165, 233, 0.08)" : "transparent",
+                                color: active ? "secondary.main" : "text.primary",
+                                fontWeight: active ? 700 : 500,
                                 "&:hover": {
                                     bgcolor: "#F1F5F9"
                                 }
@@ -224,7 +225,7 @@ const AdminLayout = () => {
                         }}>
 
                             <Avatar sx={{
-                                bgcolor: "#2563EB",
+                                bgcolor: "secondary.main",
                                 width: 32,
                                 height: 32,
                                 fontSize: 13
