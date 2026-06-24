@@ -1,0 +1,563 @@
+. COMPLETE POSTMAN API COLLECTION
+A. Customer Service APIs
+1. Customer Registration (Public)
+httpPOST http://localhost:8080/api/public/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "phone": "9876543210",
+  "dob": "1995-05-15",
+  "gender": "MALE",
+  "address": "123 Main Street, Mumbai",
+  "aadhaar": "123456789012",
+  "pan": "ABCDE1234F",
+  "preferredBankName": "HDFC Bank",
+  "preferredCity": "Mumbai",
+  "preferredBranchName": "Andheri Branch",
+  "accountType": "SAVINGS",
+  "nominee": {
+    "name": "Jane Doe",
+    "relation": "SPOUSE",
+    "dob": "1997-03-20"
+  },
+  "password": "SecurePass@123",
+  "confirmPassword": "SecurePass@123"
+}
+Response (201 Created):
+json{
+  "success": true,
+  "message": "🎉 Registration successful! Your account has been created.",
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "accountNumber": "AC1706234567890",
+  "ifscCode": "HDFC0MUM01",
+  "bankName": "HDFC Bank",
+  "branchName": "Andheri Branch",
+  "kycStatus": "PENDING",
+  "accountStatus": "ACTIVE",
+  "loginUrl": "/api/account/login",
+  "loginInstructions": "You can now login using:\n• Account Number: AC1706234567890\n• Password: (the password you just created)\n• Login endpoint: POST /api/account/login",
+  "nextSteps": "Complete KYC verification to unlock all banking features. You will be notified once approved."
+}
+2. Admin Login
+httpPOST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+Response (200 OK):
+json{
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJjdXN0b21lcklkIjoiM2ZhODVmNjQtNTcxNy00NTYyLWIzZmMtMmM5NjNmNjZhZmE2Iiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzA2MjM0NTY3LCJleHAiOjE3MDYzMjA5Njd9.xxx"
+}
+3. Get All Customers (Admin)
+httpGET http://localhost:8080/api/admin/customers
+Authorization: Bearer {admin_token}
+Response (200 OK):
+json[
+  {
+    "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "fullName": "John Doe",
+    "email": "john.doe@example.com",
+    "phone": "9876543210",
+    "status": "ACTIVE",
+    "kycStatus": "PENDING",
+    "createdAt": "2026-01-25T10:30:00"
+  }
+]
+4. Get Customer by ID (Admin)
+httpGET http://localhost:8080/api/admin/customer/{customerId}
+Authorization: Bearer {admin_token}
+Response (200 OK):
+json{
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "fullName": "John Doe",
+  "email": "john.doe@example.com",
+  "phone": "9876543210",
+  "dob": "1995-05-15",
+  "gender": "MALE",
+  "address": "123 Main Street, Mumbai",
+  "status": "ACTIVE",
+  "kycStatus": "PENDING",
+  "kycVerifiedAt": null,
+  "createdAt": "2026-01-25T10:30:00"
+}
+5. Approve/Reject KYC (Admin)
+httpPUT http://localhost:8080/api/admin/customers/{customerId}/kyc
+Authorization: Bearer {admin_token}
+Content-Type: application/json
+
+{
+  "status": "APPROVED",
+  "remarks": "All documents verified successfully"
+}
+Response (200 OK):
+json{
+  "message": "KYC status updated successfully",
+  "data": {
+    "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "verifiedAt": "2026-01-25T11:00:00"
+  },
+  "timestamp": "2026-01-25T11:00:00"
+}
+6. Block Customer (Admin)
+httpPUT http://localhost:8080/api/admin/{customerId}/block?reason=Suspicious activity detected
+Authorization: Bearer {admin_token}
+7. Unblock Customer (Admin)
+httpPUT http://localhost:8080/api/admin/{customerId}/unblock
+Authorization: Bearer {admin_token}
+8. Update Customer (Admin)
+httpPUT http://localhost:8080/api/admin/{customerId}
+Authorization: Bearer {admin_token}
+Content-Type: application/json
+
+{
+  "email": "newemail@example.com",
+  "phone": "9999999999",
+  "address": "New Address, Mumbai"
+}
+9. Delete Customer (Admin)
+httpDELETE http://localhost:8080/api/admin/{customerId}
+Authorization: Bearer {admin_token}
+10. Get Nominee (Public - Read Only)
+httpGET http://localhost:8080/customers/{customerId}/nominee
+
+B. Account Service APIs
+1. Customer Login
+httpPOST http://localhost:8080/api/account/login
+Content-Type: application/json
+
+{
+  "accountNumber": "AC1706234567890",
+  "password": "SecurePass@123"
+}
+Response (200 OK):
+json{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJhY2NvdW50SWQiOiIzZmE4NWY2NC01NzE3LTQ1NjItYjNmYy0yYzk2M2Y2NmFmYTYiLCJjdXN0b21lcklkIjoiM2ZhODVmNjQtNTcxNy00NTYyLWIzZmMtMmM5NjNmNjZhZmE2Iiwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzA2MjM0NTY3LCJleHAiOjE3MDYzMjA5Njd9.xxx",
+  "requiresPasswordChange": false
+}
+2. Get Dashboard (Customer)
+httpGET http://localhost:8080/api/account/dashboard
+Authorization: Bearer {customer_token}
+Response (200 OK):
+json{
+  "accountId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "customerName": "John Doe",
+  "accountNumber": "AC1706234567890",
+  "accountType": "SAVINGS",
+  "balance": 50000.00,
+  "bankBranch": {
+    "ifscCode": "HDFC0MUM01",
+    "bankName": "HDFC Bank",
+    "branchName": "Andheri Branch",
+    "city": "Mumbai",
+    "address": "Andheri Branch, Mumbai"
+  },
+  "status": "ACTIVE",
+  "debitCard": {
+    "cardNumber": "****-****-****-7890",
+    "expiry": "2031-01-25",
+    "dailyLimit": 50000,
+    "status": "ACTIVE",
+    "message": "Your debit card is active"
+  },
+  "creditCard": {
+    "cardNumber": "****-****-****-1234",
+    "creditLimit": 50000.0,
+    "availableCredit": 50000.0,
+    "outstanding": 0.0,
+    "status": "ACTIVE",
+    "message": "Your credit card is active and ready to use"
+  },
+  "loans": [
+    {
+      "loanId": "LN-1706234567890",
+      "loanType": "PERSONAL",
+      "loanAmount": 50000.0,
+      "interestRate": 12.0,
+      "tenureMonths": 24,
+      "emiAmount": 2353.68,
+      "outstandingAmount": 50000.0,
+      "status": "ACTIVE",
+      "statusMessage": "Your loan is active. Pay EMI on time to maintain good credit score"
+    }
+  ],
+  "insurances": [
+    {
+      "policyNumber": "INS-1706234567890",
+      "insuranceType": "HEALTH",
+      "coverageAmount": 500000.0,
+      "premiumAmount": 10000.0,
+      "status": "ACTIVE",
+      "startDate": "2026-01-25",
+      "endDate": "2027-01-25",
+      "statusMessage": "Your insurance policy is active and providing coverage"
+    }
+  ],
+  "limits": {
+    "dailyTransactionLimit": 100000,
+    "perTransactionLimit": 50000
+  },
+  "nominee": {
+    "name": "Jane Doe",
+    "relation": "SPOUSE"
+  },
+  "kyc": {
+    "verified": true,
+    "status": "APPROVED"
+  },
+  "linkedAccounts": [
+    {
+      "accountNumber": "AC1706234567890",
+      "accountType": "SAVINGS",
+      "balance": 50000.0,
+      "primary": true
+    }
+  ]
+}
+3. Get Balance (Customer)
+httpGET http://localhost:8080/api/account/balance
+Authorization: Bearer {customer_token}
+4. Change Password (Customer)
+httpPOST http://localhost:8080/api/account/change-password
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "oldPassword": "SecurePass@123",
+  "newPassword": "NewSecurePass@456"
+}
+5. Apply for Loan (Customer)
+httpPOST http://localhost:8080/api/account/loans/request
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "loanType": "PERSONAL",
+  "amount": 50000
+}
+Response (200 OK) - Auto Approved:
+json{
+  "loanId": "LN-1706234567890",
+  "status": "ACTIVE",
+  "message": "Your loan of ₹50000.0 has been approved automatically. EMI: ₹2353.68"
+}
+Response (202 Accepted) - Pending Approval:
+json{
+  "loanId": "LN-1706234567891",
+  "status": "REQUESTED",
+  "message": "Your loan application for ₹100000.0 has been submitted for review. You will be notified once approved."
+}
+6. View Own Loans (Customer)
+httpGET http://localhost:8080/api/account/loans
+Authorization: Bearer {customer_token}
+7. View Pending Loans (Admin)
+httpGET http://localhost:8080/api/admin/loans/pending
+Authorization: Bearer {admin_token}
+8. Approve Loan (Admin)
+httpPOST http://localhost:8080/api/admin/loans/{loanId}/approve
+Authorization: Bearer {admin_token}
+9. Reject Loan (Admin)
+httpPOST http://localhost:8080/api/admin/loans/{loanId}/reject
+Authorization: Bearer {admin_token}
+10. Apply for Credit Card (Customer)
+httpPOST http://localhost:8080/api/account/credit-cards/apply
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "cardHolderName": "John Doe"
+}
+11. Get Credit Card Status (Customer)
+httpGET http://localhost:8080/api/account/credit-cards/status
+Authorization: Bearer {customer_token}
+12. View Pending Credit Card Requests (Admin)
+httpGET http://localhost:8080/api/admin/credit-cards/pending
+Authorization: Bearer {admin_token}
+13. Approve Credit Card (Admin)
+httpPOST http://localhost:8080/api/admin/credit-cards/approve/{requestId}
+Authorization: Bearer {admin_token}
+14. Reject Credit Card (Admin)
+httpPOST http://localhost:8080/api/admin/credit-cards/reject/{requestId}?reason=Insufficient transaction history
+Authorization: Bearer {admin_token}
+15. Request Insurance (Customer)
+httpPOST http://localhost:8080/api/account/insurance/request
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "insuranceType": "HEALTH",
+  "coverageAmount": 500000
+}
+16. View Own Insurance (Customer)
+httpGET http://localhost:8080/api/account/insurance
+Authorization: Bearer {customer_token}
+17. Get Debit Card (Customer)
+httpGET http://localhost:8080/api/account/cards/debit
+Authorization: Bearer {customer_token}
+
+C. Transaction Service APIs
+1. Debit Transaction (Customer)
+httpPOST http://localhost:8080/api/customer/transaction/debit
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "accountNumber": "AC1706234567890",
+  "amount": 1000,
+  "category": "ATM",
+  "description": "ATM withdrawal"
+}
+Response (200 OK):
+json{
+  "success": true,
+  "message": "Transaction successful",
+  "transactionId": "TXN20260125110000123",
+  "amount": 1000.00,
+  "charges": 0.00,
+  "totalDeducted": 1000.00,
+  "previousBalance": 50000.00,
+  "currentBalance": 49000.00,
+  "status": "SUCCESS",
+  "timestamp": "2026-01-25T11:00:00",
+  "referenceNumber": "TXN20260125110000123"
+}
+2. Credit Transaction (Customer)
+httpPOST http://localhost:8080/api/customer/transaction/credit
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "accountNumber": "AC1706234567890",
+  "amount": 5000,
+  "category": "SALARY",
+  "description": "Monthly salary"
+}
+3. Transfer Transaction (Customer)
+httpPOST http://localhost:8080/api/customer/transaction/transfer
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "fromAccount": "AC1706234567890",
+  "toAccount": "AC1706234567891",
+  "amount": 2000,
+  "transferType": "IMPS",
+  "description": "Payment to friend"
+}
+Response (200 OK):
+json{
+  "success": true,
+  "message": "Transfer successful",
+  "transactionId": "TXN20260125120000456",
+  "transferMode": "IMPS",
+  "fromAccount": "AC1706234567890",
+  "toAccount": "AC1706234567891",
+  "amount": 2000.00,
+  "charges": 5.00,
+  "totalDeducted": 2005.00,
+  "senderBalanceBefore": 49000.00,
+  "senderBalanceAfter": 46995.00,
+  "status": "SUCCESS",
+  "timestamp": "2026-01-25T12:00:00",
+  "utrNumber": "UTR1706234567890"
+}
+4. Transaction History (Customer)
+httpGET http://localhost:8080/api/customer/transactions?account_number=AC1706234567890&limit=20&page=1
+Authorization: Bearer {customer_token}
+Response (200 OK):
+json{
+  "success": true,
+  "message": "Showing 10 of 50 transactions",
+  "description": "Transaction history for account ****4567890",
+  "page": 1,
+  "limit": 20,
+  "total": 50,
+  "hasMore": true,
+  "transactions": [
+    {
+      "transactionId": "TXN20260125120000456",
+      "date": "25 Jan 2026",
+      "time": "12:00 PM",
+      "type": "TRANSFER",
+      "category": "TRANSFER",
+      "description": "Payment to friend",
+      "amount": "- ₹2005.00",
+      "balanceAfter": 46995.00,
+      "status": "SUCCESS",
+      "statusMessage": "Transaction completed successfully"
+    }
+  ]
+}
+5. Mini Statement (Customer)
+httpGET http://localhost:8080/api/customer/mini-statement?account_number=AC1706234567890
+Authorization: Bearer {customer_token}
+6. Transaction Analytics (Customer)
+httpGET http://localhost:8080/api/transactions/analytics?accountNumber=AC1706234567890&month=2026-01
+Authorization: Bearer {customer_token}
+Response (200 OK):
+json{
+  "success": true,
+  "accountNumber": "AC1706234567890",
+  "month": "2026-01",
+  "summary": {
+    "totalDebit": 15000.00,
+    "totalCredit": 50000.00,
+    "netFlow": 35000.00,
+    "transactionCount": 25
+  },
+  "categoryBreakdown": [
+    {
+      "category": "FOOD",
+      "amount": 5000.00
+    },
+    {
+      "category": "SHOPPING",
+      "amount": 8000.00
+    },
+    {
+      "category": "ATM",
+      "amount": 2000.00
+    }
+  ]
+}
+7. Add Beneficiary (Customer)
+httpPOST http://localhost:8080/api/beneficiariesContinueJan 25Authorization: Bearer {customer_token}
+Content-Type: application/json
+{
+"accountNumber": "AC1706234567890",
+"beneficiaryName": "Jane Smith",
+"beneficiaryAccount": "AC1706234567891",
+"ifscCode": "HDFC0MUM01"
+}
+
+**Response (200 OK) - Auto Verified (Same Bank):**
+```json
+{
+  "success": true,
+  "message": "Beneficiary added and verified",
+  "data": {
+    "beneficiaryId": "BEN-1706234567890",
+    "beneficiaryName": "Jane Smith",
+    "beneficiaryAccount": "AC1706234567891",
+    "ifscCode": "HDFC0MUM01",
+    "bankName": "HDFC Bank",
+    "verified": true,
+    "active": true,
+    "verificationStatus": "VERIFIED",
+    "createdAt": "2026-01-25T13:00:00",
+    "verifiedAt": "2026-01-25T13:00:00"
+  }
+}
+```
+
+**Response (200 OK) - Pending Verification (Different Bank):**
+```json
+{
+  "success": true,
+  "message": "Beneficiary added, pending verification",
+  "data": {
+    "beneficiaryId": "BEN-1706234567891",
+    "beneficiaryName": "John Smith",
+    "beneficiaryAccount": "AC1706234567892",
+    "ifscCode": "ICIC0MUM01",
+    "bankName": "ICICI Bank",
+    "verified": false,
+    "active": true,
+    "verificationStatus": "PENDING",
+    "createdAt": "2026-01-25T13:00:00",
+    "verifiedAt": null
+  }
+}
+```
+
+#### 8. **View Own Beneficiaries (Customer)**
+```http
+GET http://localhost:8080/api/beneficiaries
+Authorization: Bearer {customer_token}
+```
+
+#### 9. **View All Beneficiaries (Admin)**
+```http
+GET http://localhost:8080/api/admin/beneficiaries?pendingOnly=true
+Authorization: Bearer {admin_token}
+```
+
+#### 10. **Approve Beneficiary (Admin)**
+```http
+POST http://localhost:8080/api/admin/beneficiaries/{beneficiaryId}/approve
+Authorization: Bearer {admin_token}
+```
+
+#### 11. **Reject Beneficiary (Admin)**
+```http
+POST http://localhost:8080/api/admin/beneficiaries/{beneficiaryId}/reject
+Authorization: Bearer {admin_token}
+```
+
+#### 12. **Create Scheduled Transaction (Customer)**
+```http
+POST http://localhost:8080/api/transactions/scheduled
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "accountNumber": "AC1706234567890",
+  "amount": 1000,
+  "transactionType": "BILL",
+  "frequency": "MONTHLY",
+  "startDate": "2026-02-01",
+  "endDate": "2026-12-31",
+  "description": "Electricity bill payment"
+}
+```
+
+#### 13. **View Scheduled Transactions (Customer)**
+```http
+GET http://localhost:8080/api/transactions/scheduled
+Authorization: Bearer {customer_token}
+```
+
+#### 14. **Pause Scheduled Transaction (Customer)**
+```http
+PUT http://localhost:8080/api/transactions/scheduled/{scheduleId}/pause
+Authorization: Bearer {customer_token}
+```
+
+#### 15. **Resume Scheduled Transaction (Customer)**
+```http
+PUT http://localhost:8080/api/transactions/scheduled/{scheduleId}/resume
+Authorization: Bearer {customer_token}
+```
+
+#### 16. **Cancel Scheduled Transaction (Customer)**
+```http
+DELETE http://localhost:8080/api/transactions/scheduled/{scheduleId}
+Authorization: Bearer {customer_token}
+```
+
+#### 17. **View Transaction Limits (Customer)**
+```http
+GET http://localhost:8080/api/customer/limits?accountNumber=AC1706234567890
+Authorization: Bearer {customer_token}
+```
+
+#### 18. **Update Transaction Limits (Customer)**
+```http
+PUT http://localhost:8080/api/customer/limits?accountNumber=AC1706234567890
+Authorization: Bearer {customer_token}
+Content-Type: application/json
+
+{
+  "dailyLimit": 150000,
+  "perTransactionLimit": 75000,
+  "monthlyLimit": 1500000,
+  "atmLimit": 30000,
+  "onlineShoppingLimit": 50000,
+  "internationalEnabled": true
+}
+```
