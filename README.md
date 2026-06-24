@@ -116,7 +116,7 @@ mvn spring-boot:run
 ### 5. Running the Frontend
 Install frontend dependencies and launch the dev environment:
 ```bash
-cd ReactFistApp-master
+cd banking-frontend
 npm install
 npm run dev
 ```

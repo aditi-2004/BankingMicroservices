@@ -1,4 +1,4 @@
-# 💳 ReactFirstApp
+# 💳 Banking Frontend App
 
 A React-based banking application that simulates real-world financial workflows including transactions, loans, and admin approvals.
 
@@ -84,7 +84,7 @@ src/
 ## ⚙️ Setup
 
 ```bash
-git clone https://github.com/aditi694/ReactFistApp.git
+git clone https://github.com/aditi-2004/BankingMicroservices.git
 npm install
 npm run dev
 ```
